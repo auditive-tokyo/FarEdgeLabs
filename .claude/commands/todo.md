@@ -1,15 +1,15 @@
 ---
-description: 未了作業の一覧（TODO.md）を読んで、いま拾えるものを挙げる
+description: 未了作業の一覧（GitHub Issues）を見て、いま拾えるものを挙げる
 ---
 
-@TODO.md
+やることは GitHub Issues にある（リポジトリは public。公開したくないものだけ `private/` に置いている）。
 
-このファイルを読んで、**まだ終わっていない項目**を挙げてください。
+```bash
+GH_TOKEN=$(gh auth token -u auditive-tokyo) gh issue list -R auditive-tokyo/FarEdgeLabs --state open --limit 100
+```
 
-- 見出しに取り消し線が付いているもの、`— done` / `**done**` / `— 繋がった` と
-  書かれているものは完了。除いてよい
-- 順序は「Blocking a real launch」→ 未完のステップ →「Decisions still open」→
-  「Small and mechanical」
-- 1項目1行で。詳細は聞かれたときだけ出す
-- 「Known rough edges, consciously left」は**意図して残しているもの**なので、
-  未了として挙げない。聞かれたら答える
+で開いている Issue を取り、**いま拾えるもの**を挙げてください。
+
+- 1項目1行で（番号・タイトル・ひとことの理由）。詳細は聞かれたときだけ Issue の本文を読む
+- `question` のラベルは「まだ決めていないこと」。作業ではなく判断待ちとして分けて挙げる
+- `private/` に置いたメモ（アカウントまわり）も、あれば最後に1行ずつ挙げる

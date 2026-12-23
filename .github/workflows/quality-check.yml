@@ -22,7 +22,6 @@ on:
       - ".gitignore"
       - "LICENSE.md"
       - "CLAUDE.md"
-      - "TODO.md"
   workflow_dispatch:
 
 concurrency:
