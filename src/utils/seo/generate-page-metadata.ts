@@ -53,6 +53,9 @@ interface MetadataProps {
  *
  * `x-default` names the page a crawler should serve when it cannot match any
  * language, which is the default locale's version of the same page.
+ *
+ * セグメントを全ロケールに写すので、**どのページも全ロケールにある**ことが前提。
+ * 片方の言語にしか無いページを作るなら、ページごとの対応表が要る。
  */
 const languageAlternates = (path: string) => ({
   ...Object.fromEntries(

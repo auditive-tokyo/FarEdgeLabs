@@ -26,6 +26,8 @@ npm run dev        # http://localhost:3000
 | `npx tsc --noEmit` | 型検査。**lint だけでは死んだ import が見つからない**（ハードルール7） |
 | `npm run brand` | アイコンと OG カードの再生成。ビルドに含まれないので、変えたら手で実行して PNG をコミットする |
 
+**`npm audit fix --force` は絶対に実行しない。** `next@9.3.3` への「修正」を提案してくる。`npm audit` は0にならない — `next` が `postcss 8.4.31` と `sharp ^0.34.5` を自前で固定していて、どちらもビルド時だけのもので静的書き出しでは動かない。
+
 ## The one constraint that shapes everything
 
 `next.config.ts` sets `output: "export"`. **There is no server at runtime.** Not
@@ -431,7 +433,7 @@ except for that 404.
 | 全体に効く制約・ハードルール | **このファイル**（ルートの `CLAUDE.md`） |
 | そのディレクトリだけの約束 | `<dir>/CLAUDE.md` |
 | **何を却下したか** | **それが関係する場所の真横**（コードのコメント、該当ディレクトリの `CLAUDE.md`） |
-| まだ手が要ること | `TODO.md`（`/todo` で読む。落ちたら消す） |
+| まだ手が要ること | **GitHub Issues**（`/todo` で一覧。終わったら閉じる）。public なので、アカウントの構成など公開したくないものは `private/`（git の管理外） |
 
 **却下した案を別ファイルにまとめない。** `DECISIONS.md`（元 `obsidian/meta/decisions-log.md`）
 を試して畳んだ（2026-09-10）。理由は2つ。最後の実質的な記入が 2026-07-30 で、**それ以降の
@@ -454,5 +456,5 @@ except for that 404.
 > また育つ。** 一度そうなった原因は、資料の更新を hooks で強制していて、その hooks が
 > 消えたあと運用だけが残ったこと。強制が無い以上、手順として置いておく。
 
-`.claude/` は Claude Code の設定 — `commands/`（`/todo`、`/docs`）と
+`.claude/` は Claude Code の設定 — `commands/`（`/todo` は Issues の一覧、`/docs`）と
 `skills/sonarqube/`（Sonar を扱うときだけ読む手順）。
